@@ -1,0 +1,14 @@
+/* DachaDesign: consistent right-aligned language switchers.
+   Works with the different header templates on catalog, project and legal pages. */
+header :is(.language-switcher, .language-switch, .carport-languages, .dd-language-switch, .langs) {
+  order: 99 !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  flex-shrink: 0;
+  justify-content: flex-end;
+}
+@media (max-width: 420px) {
+  header :is(.language-switcher, .language-switch, .carport-languages, .dd-language-switch, .langs) {
+    gap: 3px;
+  }
+}
