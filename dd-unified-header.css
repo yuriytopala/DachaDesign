@@ -1,0 +1,213 @@
+/* DachaDesign — site-wide symmetrical header, v1 */
+body > header.dd-unified-header {
+  display: block !important;
+  position: relative !important;
+  z-index: 200 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 86px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #fff !important;
+  border-bottom: 1px solid #e4e9e1 !important;
+  box-shadow: 0 2px 10px rgba(25, 50, 32, .035);
+  box-sizing: border-box;
+}
+body > header.dd-unified-header .dd-header-inner {
+  width: 100%;
+  max-width: 1580px;
+  min-height: 86px;
+  margin: 0 auto;
+  padding: 10px clamp(18px, 3.5vw, 56px);
+  box-sizing: border-box;
+  display: grid !important;
+  grid-template-columns: minmax(280px, 1fr) auto minmax(160px, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+body > header.dd-unified-header a.dd-site-logo {
+  grid-column: 1;
+  display: flex !important;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left;
+  line-height: 1.06;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #233528;
+}
+body > header.dd-unified-header .dd-site-logo img {
+  display: block;
+  width: 53px;
+  height: 53px;
+  flex: 0 0 53px;
+  object-fit: contain;
+}
+body > header.dd-unified-header .dd-logo-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+body > header.dd-unified-header .dd-logo-name {
+  font: 800 29px/1.07 Arial, Helvetica, sans-serif;
+  letter-spacing: -.55px;
+}
+body > header.dd-unified-header .dd-logo-name span { color: #47764a; }
+body > header.dd-unified-header .dd-logo-tagline {
+  margin-top: 5px;
+  color: #445145;
+  font: 400 10.5px/1.1 Arial, Helvetica, sans-serif;
+  letter-spacing: .1px;
+}
+body > header.dd-unified-header nav.dd-global-nav {
+  grid-column: 2;
+  justify-self: center;
+  position: static !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.75vw, 27px);
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+body > header.dd-unified-header nav.dd-global-nav a {
+  display: inline-block !important;
+  width: auto !important;
+  padding: 7px 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #263c2b !important;
+  font: 700 15px/1.25 Arial, Helvetica, sans-serif !important;
+  min-height: 0 !important;
+}
+body > header.dd-unified-header nav.dd-global-nav a:hover,
+body > header.dd-unified-header nav.dd-global-nav a:focus-visible { color: #47764a !important; }
+body > header.dd-unified-header .dd-global-languages {
+  grid-column: 3;
+  justify-self: end;
+  order: 0 !important;
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 0;
+}
+body > header.dd-unified-header .dd-global-languages button {
+  min-width: 40px !important;
+  min-height: 37px !important;
+  padding: 7px 9px !important;
+  border: 1px solid #d3ddd0 !important;
+  border-radius: 8px !important;
+  background: #f8faf6 !important;
+  color: #29412e !important;
+  cursor: pointer;
+  font: 700 12px/1.15 Arial, Helvetica, sans-serif !important;
+  white-space: nowrap;
+}
+body > header.dd-unified-header .dd-global-languages button.active,
+body > header.dd-unified-header .dd-global-languages button[aria-pressed="true"] {
+  background: #47764a !important;
+  border-color: #47764a !important;
+  color: #fff !important;
+}
+body > header.dd-unified-header button.dd-global-toggle { display: none !important; }
+@media (max-width: 1180px) {
+  body > header.dd-unified-header .dd-header-inner {
+    min-height: 74px;
+    grid-template-columns: minmax(0, 1fr) auto 44px;
+    column-gap: 12px;
+    padding: 9px clamp(12px, 3vw, 32px);
+  }
+  body > header.dd-unified-header nav.dd-global-nav {
+    display: none !important;
+    position: absolute !important;
+    z-index: 210 !important;
+    left: clamp(12px, 3vw, 32px);
+    right: clamp(12px, 3vw, 32px);
+    top: calc(100% - 1px);
+    width: auto !important;
+    padding: 9px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    background: #fff !important;
+    border: 1px solid #dfe8dd !important;
+    border-radius: 0 0 12px 12px !important;
+    box-shadow: 0 16px 32px rgba(20, 40, 25, .15) !important;
+  }
+  body > header.dd-unified-header nav.dd-global-nav.is-open { display: flex !important; }
+  body > header.dd-unified-header nav.dd-global-nav a {
+    display: block !important;
+    padding: 13px 14px !important;
+    font-size: 15px !important;
+  }
+  body > header.dd-unified-header .dd-global-languages { grid-column: 2; }
+  body > header.dd-unified-header button.dd-global-toggle {
+    grid-column: 3;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    justify-self: end;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid #dae3d8 !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+    color: #294b31 !important;
+    font: 700 24px/1 Arial, sans-serif !important;
+    cursor: pointer;
+    transform: none !important;
+  }
+}
+@media (max-width: 520px) {
+  body > header.dd-unified-header .dd-header-inner {
+    min-height: 64px;
+    grid-template-columns: minmax(0, 1fr) auto 36px;
+    gap: 6px;
+    padding: 7px 9px;
+  }
+  body > header.dd-unified-header a.dd-site-logo { gap: 5px; }
+  body > header.dd-unified-header .dd-site-logo img {
+    width: 31px; height: 31px; flex-basis: 31px;
+  }
+  body > header.dd-unified-header .dd-logo-name {
+    font-size: clamp(15px, 4.5vw, 20px);
+    letter-spacing: -.4px;
+  }
+  body > header.dd-unified-header .dd-logo-tagline { display: none; }
+  body > header.dd-unified-header .dd-global-languages { gap: 2px !important; }
+  body > header.dd-unified-header .dd-global-languages button {
+    min-width: 29px !important; min-height: 31px !important;
+    padding: 5px 4px !important; font-size: 10px !important;
+    border-radius: 6px !important;
+  }
+  body > header.dd-unified-header button.dd-global-toggle {
+    width: 36px !important; height: 36px !important;
+    min-width: 36px !important; min-height: 36px !important;
+  }
+}
