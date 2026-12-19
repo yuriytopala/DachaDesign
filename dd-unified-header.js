@@ -91,10 +91,16 @@
       nav.setAttribute("aria-label", labels[language].menu);
       group.querySelectorAll("button").forEach(b => {
         const value = normalize(b.dataset.lang || b.dataset.carportLang);
-        if (b.dataset.lang || b.dataset.carportLang) b.classList.toggle("dd-language-current", value === language);
+        if (b.dataset.lang || b.dataset.carportLang) {
+          b.classList.toggle("dd-language-current", value === language);
+          b.setAttribute("aria-pressed", String(value === language));
+        }
       });
     }
     render(originalLanguage);
+    // Also respond if a legacy deferred translation script sets the language later.
+    new MutationObserver(() => render(document.documentElement.lang || "uk"))
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     // Keep every pre-existing page-specific language-switch handler attached to its original buttons.
     group.addEventListener("click", event => {
       const b = event.target.closest("button");
