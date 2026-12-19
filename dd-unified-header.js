@@ -15,8 +15,28 @@
   function prepareHeader() {
     const header = document.querySelector("body > header");
     if (!header || header.classList.contains("dd-unified-header")) return;
-    const group = header.querySelector(".language-switcher, .language-switch, .carport-languages, .dd-language-switch, .langs");
-    if (!group) return; // Transaction/status pages without language support are left untouched.
+    let group = header.querySelector(".language-switcher, .language-switch, .carport-languages, .dd-language-switch, .langs");
+    if (!group) {
+      // Order-status and payment test screens already read the chosen language
+      // from localStorage on page load. Offer the same controls and reload safely.
+      group = document.createElement("div");
+      group.className = "dd-fallback-languages";
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", "Language / Мова");
+      ["uk", "en", "ru"].forEach(lang => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.lang = lang;
+        button.textContent = lang.toUpperCase();
+        group.append(button);
+      });
+      group.addEventListener("click", event => {
+        const button = event.target.closest("button[data-lang]");
+        if (!button) return;
+        try { localStorage.setItem("dachadesign-language", button.dataset.lang); } catch (_) {}
+        window.location.reload();
+      });
+    }
     const originalNav = header.querySelector("nav");
     const originalToggle = header.querySelector(".menu-toggle, .mobile-menu-toggle");
     const nav = originalNav || document.createElement("nav");
