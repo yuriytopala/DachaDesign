@@ -126,6 +126,7 @@ body > header.dd-unified-header .dd-global-languages button {
   white-space: nowrap;
 }
 body > header.dd-unified-header .dd-global-languages button.active,
+body > header.dd-unified-header .dd-global-languages button.dd-language-current,
 body > header.dd-unified-header .dd-global-languages button[aria-pressed="true"] {
   background: #47764a !important;
   border-color: #47764a !important;
