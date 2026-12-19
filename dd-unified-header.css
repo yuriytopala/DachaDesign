@@ -133,6 +133,14 @@ body > header.dd-unified-header .dd-global-languages button[aria-pressed="true"]
   color: #fff !important;
 }
 body > header.dd-unified-header button.dd-global-toggle { display: none !important; }
+/* Slightly compact desktop header on smaller laptop screens to avoid collisions. */
+@media (min-width: 1181px) and (max-width: 1360px) {
+  body > header.dd-unified-header .dd-logo-name { font-size: 24px; }
+  body > header.dd-unified-header .dd-logo-tagline { font-size: 9px; }
+  body > header.dd-unified-header .dd-site-logo img { width: 44px; height: 44px; flex-basis: 44px; }
+  body > header.dd-unified-header nav.dd-global-nav { gap: 13px; }
+  body > header.dd-unified-header nav.dd-global-nav a { font-size: 14px !important; }
+}
 @media (max-width: 1180px) {
   body > header.dd-unified-header .dd-header-inner {
     min-height: 74px;
